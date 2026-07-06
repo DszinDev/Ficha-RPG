@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ficha de RPG Editável - Alex Zhukov">
+    <title>Alex Zhukov — Ficha de RPG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particle canvas background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Scan line overlay -->
+    <div class="scanline-overlay"></div>
+
+    <!-- Header -->
+    <header class="main-header" id="main-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="insignia">
+                    <svg viewBox="0 0 60 60" class="insignia-svg">
+                        <polygon points="30,2 38,22 58,22 42,36 48,56 30,44 12,56 18,36 2,22 22,22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <polygon points="30,10 35,24 50,24 38,33 42,47 30,38 18,47 22,33 10,24 25,24" fill="currentColor" opacity="0.3"/>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1 class="character-name-header" contenteditable="true" data-save="char-name">ALEX ZHUKOV</h1>
+                    <p class="subtitle-header"><span contenteditable="true" data-save="char-class">LADINO</span> • <span contenteditable="true" data-save="char-origin">SOLDADO</span></p>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="#overview" class="nav-link active" data-section="overview">PERFIL</a>
+                <a href="#attributes" class="nav-link" data-section="attributes">STATUS</a>
+                <a href="#skills" class="nav-link" data-section="skills">PERÍCIAS</a>
+                <a href="#powers" class="nav-link" data-section="powers">PODERES</a>
+                <a href="#inventory" class="nav-link" data-section="inventory">INVENTÁRIO</a>
+                <a href="#timeline" class="nav-link" data-section="timeline">HISTÓRIA</a>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile nav overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+        <nav class="mobile-nav">
+            <a href="#overview" class="mobile-nav-link" data-section="overview">PERFIL</a>
+            <a href="#attributes" class="mobile-nav-link" data-section="attributes">STATUS</a>
+            <a href="#skills" class="mobile-nav-link" data-section="skills">PERÍCIAS</a>
+            <a href="#powers" class="mobile-nav-link" data-section="powers">PODERES</a>
+            <a href="#inventory" class="mobile-nav-link" data-section="inventory">INVENTÁRIO</a>
+            <a href="#timeline" class="mobile-nav-link" data-section="timeline">HISTÓRIA</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- HERO / OVERVIEW SECTION -->
+        <section class="hero-section" id="overview">
+            <div class="hero-grid">
+                <div class="portrait-container">
+                    <div class="portrait-frame">
+                        <div class="portrait-corner tl"></div>
+                        <div class="portrait-corner tr"></div>
+                        <div class="portrait-corner bl"></div>
+                        <div class="portrait-corner br"></div>
+                        <img src="portrait.jpg" alt="Retrato" class="portrait-img" id="portrait-img">
+                        <div class="portrait-glitch-overlay"></div>
+                    </div>
+                    <div class="classification-tag">
+                        <span class="blink">■</span> NÍVEL ATUAL: <span class="editable-stat" contenteditable="true" data-save="char-level">1</span>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <div class="dossier-header">
+                        <div class="dossier-tag">FICHA TÁTICA</div>
+                        <div class="dossier-status">STATUS: <span class="status-active">ATIVO</span></div>
+                    </div>
+
+                    <h2 class="character-full-name" contenteditable="true" data-save="char-name-full">ALEX ZHUKOV</h2>
+                    <p class="character-epithet" contenteditable="true" data-save="char-epithet">— O Malandro de Farda —</p>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">RAÇA</span>
+                            <span class="info-value" contenteditable="true" data-save="info-race">Humano</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">CLASSE</span>
+                            <span class="info-value" contenteditable="true" data-save="info-class">Ladino</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">ORIGEM</span>
+                            <span class="info-value" contenteditable="true" data-save="info-origin">Soldado</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">TENDÊNCIA</span>
+                            <span class="info-value caotic" contenteditable="true" data-save="info-alignment">Caótico Neutro</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">IDADE</span>
+                            <span class="info-value" contenteditable="true" data-save="info-age">21 anos</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">ALTURA</span>
+                            <span class="info-value" contenteditable="true" data-save="info-height">1,85 m</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">PATENTE</span>
+                            <span class="info-value" contenteditable="true" data-save="info-rank">Aspirante a Oficial</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">HERANÇA</span>
+                            <span class="info-value" contenteditable="true" data-save="info-heritage">Russo-Brasileira</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">CABELOS</span>
+                            <span class="info-value" contenteditable="true" data-save="info-hair">Castanho-mel</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">OLHOS</span>
+                            <span class="info-value" contenteditable="true" data-save="info-eyes">Azuis penetrantes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="quote-box">
+                        <p class="quote-text" contenteditable="true" data-save="char-quote">"Minha lealdade não é com bandeiras. É com quem merece."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTRIBUTES & COMBAT SECTION -->
+        <section class="section-block" id="attributes">
+            <div class="section-header">
+                <div class="section-line"></div>
+                <h2 class="section-title">STATUS DE COMBATE</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <!-- Combat Stats -->
+            <div class="combat-stats">
+                <div class="combat-stat-card hp-card">
+                    <div class="combat-ring">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"/>
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="url(#hpGradient)" stroke-width="6"
+                                stroke-dasharray="327" stroke-dashoffset="0" stroke-linecap="round"
+                                class="combat-ring-fill"/>
+                            <defs>
+                                <linearGradient id="hpGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#e74c3c"/>
+                                    <stop offset="100%" stop-color="#ff6b6b"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="combat-ring-value">
+                            <span class="big-num editable-stat" contenteditable="true" data-save="stat-hp">13</span>
+                            <span class="small-label">/ <span contenteditable="true" data-save="stat-hp-max">13</span></span>
+                        </div>
+                    </div>
+                    <div class="combat-stat-label">PONTOS DE VIDA (PV)</div>
+                </div>
+
+                <div class="combat-stat-card mp-card">
+                    <div class="combat-ring">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"/>
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="url(#mpGradient)" stroke-width="6"
+                                stroke-dasharray="327" stroke-dashoffset="0" stroke-linecap="round"
+                                class="combat-ring-fill"/>
+                            <defs>
+                                <linearGradient id="mpGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#9b59b6"/>
+                                    <stop offset="100%" stop-color="#c39bd3"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="combat-ring-value">
+                            <span class="big-num editable-stat" contenteditable="true" data-save="stat-mp">4</span>
+                            <span class="small-label">/ <span contenteditable="true" data-save="stat-mp-max">4</span></span>
+                        </div>
+                    </div>
+                    <div class="combat-stat-label">PONTOS DE MANA (PM)</div>
+                </div>
+
+                <div class="combat-stat-card ac-card">
+                    <div class="combat-ring">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"/>
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="url(#acGradient)" stroke-width="6"
+                                stroke-dasharray="327" stroke-dashoffset="0" stroke-linecap="round"
+                                class="combat-ring-fill"/>
+                            <defs>
+                                <linearGradient id="acGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#3498db"/>
+                                    <stop offset="100%" stop-color="#74b9ff"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="combat-ring-value">
+                            <span class="big-num editable-stat" contenteditable="true" data-save="stat-def">18</span>
+                        </div>
+                    </div>
+                    <div class="combat-stat-label">DEFESA</div>
+                </div>
+            </div>
+
+            <div class="attributes-grid" style="margin-top: 4rem;">
+                <!-- FOR -->
+                <div class="attr-card">
+                    <div class="attr-hexagon">
+                        <svg viewBox="0 0 100 100" class="hex-svg">
+                            <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="50,10 90,28 90,72 50,90 10,72 10,28" fill="currentColor" opacity="0.1"/>
+                        </svg>
+                        <span class="attr-value editable-stat" contenteditable="true" data-save="attr-for">3</span>
+                    </div>
+                    <div class="attr-name">FORÇA</div>
+                </div>
+
+                <!-- DES -->
+                <div class="attr-card">
+                    <div class="attr-hexagon">
+                        <svg viewBox="0 0 100 100" class="hex-svg">
+                            <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="50,10 90,28 90,72 50,90 10,72 10,28" fill="currentColor" opacity="0.1"/>
+                        </svg>
+                        <span class="attr-value editable-stat" contenteditable="true" data-save="attr-des">4</span>
+                    </div>
+                    <div class="attr-name">DESTREZA</div>
+                    <div class="attr-mod">Base: 2 (+2)</div>
+                </div>
+
+                <!-- CON -->
+                <div class="attr-card">
+                    <div class="attr-hexagon">
+                        <svg viewBox="0 0 100 100" class="hex-svg">
+                            <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="50,10 90,28 90,72 50,90 10,72 10,28" fill="currentColor" opacity="0.1"/>
+                        </svg>
+                        <span class="attr-value editable-stat" contenteditable="true" data-save="attr-con">1</span>
+                    </div>
+                    <div class="attr-name">CONSTITUIÇÃO</div>
+                    <div class="attr-mod">Base: -1 (+2)</div>
+                </div>
+
+                <!-- INT -->
+                <div class="attr-card">
+                    <div class="attr-hexagon">
+                        <svg viewBox="0 0 100 100" class="hex-svg">
+                            <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="50,10 90,28 90,72 50,90 10,72 10,28" fill="currentColor" opacity="0.1"/>
+                        </svg>
+                        <span class="attr-value editable-stat" contenteditable="true" data-save="attr-int">5</span>
+                    </div>
+                    <div class="attr-name">INTELIGÊNCIA</div>
+                    <div class="attr-mod">Base: 3 (+2)</div>
+                </div>
+
+                <!-- SAB -->
+                <div class="attr-card">
+                    <div class="attr-hexagon">
+                        <svg viewBox="0 0 100 100" class="hex-svg">
+                            <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="50,10 90,28 90,72 50,90 10,72 10,28" fill="currentColor" opacity="0.1"/>
+                        </svg>
+                        <span class="attr-value editable-stat" contenteditable="true" data-save="attr-sab">0</span>
+                    </div>
+                    <div class="attr-name">SABEDORIA</div>
+                </div>
+
+                <!-- CAR -->
+                <div class="attr-card">
+                    <div class="attr-hexagon">
+                        <svg viewBox="0 0 100 100" class="hex-svg">
+                            <polygon points="50,3 97,25 97,75 50,97 3,75 3,25" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="50,10 90,28 90,72 50,90 10,72 10,28" fill="currentColor" opacity="0.1"/>
+                        </svg>
+                        <span class="attr-value editable-stat" contenteditable="true" data-save="attr-car">1</span>
+                    </div>
+                    <div class="attr-name">CARISMA</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section class="section-block" id="skills">
+            <div class="section-header">
+                <div class="section-line"></div>
+                <h2 class="section-title">PERÍCIAS</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="skills-grid" id="skills-list">
+                <!-- Gerado por JS baseado na lista -->
+                <div class="skill-category full-width">
+                    <div class="skills-list-container">
+                        <div class="skill-row header-row">
+                            <span class="skill-trained">T</span>
+                            <span class="skill-name-col">PERÍCIA (ATRIBUTO)</span>
+                            <span class="skill-mod-col">BÔNUS</span>
+                        </div>
+                        
+                        <!-- Treinadas -->
+                        <div class="skill-row trained">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-furtividade-t">[+]</span>
+                            <span class="skill-name-col">Furtividade (DES)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-furtividade-mod">+6</span>
+                        </div>
+                        <div class="skill-row trained">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-ladinagem-t">[+]</span>
+                            <span class="skill-name-col">Ladinagem (DES)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-ladinagem-mod">+6</span>
+                        </div>
+                        <div class="skill-row trained">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-reflexos-t">[+]</span>
+                            <span class="skill-name-col">Reflexos (DES)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-reflexos-mod">+6</span>
+                        </div>
+                        
+                        <!-- Não Treinadas -->
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-luta-t">[ ]</span>
+                            <span class="skill-name-col">Luta (FOR)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-luta-mod">+3</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-iniciativa-t">[ ]</span>
+                            <span class="skill-name-col">Iniciativa (DES)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-iniciativa-mod">+4</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-oficio-t">[ ]</span>
+                            <span class="skill-name-col">Ofício (INT)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-oficio-mod">+5</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-pontaria-t">[ ]</span>
+                            <span class="skill-name-col">Pontaria (DES)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-pontaria-mod">+4</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-adestramento-t">[ ]</span>
+                            <span class="skill-name-col">Adestramento (CAR)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-adestramento-mod">+1</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-intimidacao-t">[ ]</span>
+                            <span class="skill-name-col">Intimidação (CAR)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-intimidacao-mod">+1</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-investigacao-t">[ ]</span>
+                            <span class="skill-name-col">Investigação (INT)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-investigacao-mod">+5</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-acrobacia-t">[ ]</span>
+                            <span class="skill-name-col">Acrobacia (DES)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-acrobacia-mod">+4</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-atletismo-t">[ ]</span>
+                            <span class="skill-name-col">Atletismo (FOR)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-atletismo-mod">+3</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-sobrevivencia-t">[ ]</span>
+                            <span class="skill-name-col">Sobrevivência (SAB)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-sobrevivencia-mod">+0</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-trained" onclick="toggleTrained(this)" data-save="skill-fortitude-t">[ ]</span>
+                            <span class="skill-name-col">Fortitude (CON)</span>
+                            <span class="skill-mod-col editable-stat" contenteditable="true" data-save="skill-fortitude-mod">+1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- POWERS & MAGIC SECTION -->
+        <section class="section-block" id="powers">
+            <div class="section-header">
+                <div class="section-line"></div>
+                <h2 class="section-title">PODERES & HABILIDADES</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="traits-container">
+                <div class="traits-column">
+                    <h3 class="traits-col-title qualities-title">
+                        <span class="trait-icon">⚡</span> PODERES
+                    </h3>
+                    <div class="editable-list" contenteditable="true" data-save="list-powers">
+                        <ul>
+                            <li><strong>Versátil:</strong> Ganha 2 perícias extras ou 1 poder geral.</li>
+                            <li><strong>Estilo de Duas Armas:</strong> Pode realizar dois ataques quando usa a ação atacar.</li>
+                            <li><strong>Combate Desarmado:</strong> Seus ataques desarmados causam 1d6 de dano e podem ser letais.</li>
+                            <li><strong>Habilidade de Classe (NV1):</strong> Ataque Furtivo +1d6, Especialista.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="traits-column">
+                    <h3 class="traits-col-title flaws-title">
+                        <span class="trait-icon">✨</span> MAGIAS
+                    </h3>
+                    <div class="editable-list" contenteditable="true" data-save="list-spells">
+                        <p style="color: var(--text-muted); font-style: italic;">Nenhuma magia conhecida (Classe: Ladino).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INVENTORY SECTION -->
+        <section class="section-block" id="inventory">
+            <div class="section-header">
+                <div class="section-line"></div>
+                <h2 class="section-title">INVENTÁRIO & EQUIPAMENTO</h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="inventory-container">
+                <div class="inventory-header">
+                    <div class="money-box">
+                        <span class="money-icon">🪙</span> 
+                        <span class="editable-stat" contenteditable="true" data-save="inv-money">348</span> TIBARES (T$)
+                    </div>
+                    <div class="capacity-box">
+                        CARGA: <span class="editable-stat" contenteditable="true" data-save="inv-weight">10.5</span> / <span class="editable-stat" contenteditable="true" data-save="inv-max-weight">12</span> ESPAÇOS
+                    </div>
+                </div>
+
+                <div class="editable-list inventory-list" contenteditable="true" data-save="list-inventory">
+                    <ul>
+                        <li><strong>Uniforme Militar</strong> (-1 espaço)</li>
+                        <li><strong>Insígnia Exército</strong> (-1 espaço)</li>
+                        <li><strong>Arco Longo</strong> [Arma Marcial, 1d8, x3, Médio, Perf] (-1 espaço)</li>
+                        <li><strong>Cota de Malha</strong> [+6 DEF, -2 Penalidade] (-5 espaços)</li>
+                        <li><strong>Mochila de Aventureiro</strong> (+2 espaços)</li>
+                        <li><strong>Instrumentos de Ofício</strong> [Ladinagem] (-1 espaço)</li>
+                        <li><strong>Manto Camuflado</strong> (-1 espaço)</li>
+                        <li><strong>Bálsamo Restaurador</strong> (-0,5 espaço)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE SECTION -->
+        <section class="section-block" id="timeline">
+            <div class="section-header">
+                <div class="section-line"></div>
+                <h2 class="section-title">CRONOLOGIA</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date" contenteditable="true" data-save="hist-date-1">ORIGENS</div>
+                        <h4 contenteditable="true" data-save="hist-title-1">A Linhagem Zhukov</h4>
+                        <p contenteditable="true" data-save="hist-desc-1">Descendente de uma poderosa linhagem militar russa. Durante a queda da União Soviética, a família precisou fugir e buscar refúgio no Brasil, acolhida por soldados brasileiros que os Zhukov haviam salvado dos nazistas na Segunda Guerra Mundial.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date" contenteditable="true" data-save="hist-date-2">INFÂNCIA</div>
+                        <h4 contenteditable="true" data-save="hist-title-2">O Treinamento Começa</h4>
+                        <p contenteditable="true" data-save="hist-desc-2">Cresceu no interior de Minas Gerais. Aprendeu Sambo e Systema com seu pai, ex-líder da Spetsnaz. Foi treinado em interrogatório, contra-interrogatório, venenos e primeiros socorros avançados.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date" contenteditable="true" data-save="hist-date-3">10 ANOS</div>
+                        <h4 contenteditable="true" data-save="hist-title-3">O Juramento Silencioso</h4>
+                        <p contenteditable="true" data-save="hist-desc-3">Dedicou todo seu esforço e força de vontade aos estudos e preparação física com um único objetivo: ingressar na EsPCEx e honrar o legado de seus ancestrais.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-marker">
+                        <div class="marker-dot trauma-marker"></div>
+                    </div>
+                    <div class="timeline-content trauma-content">
+                        <div class="timeline-date" contenteditable="true" data-save="hist-date-4">12 ANOS</div>
+                        <h4 contenteditable="true" data-save="hist-title-4">O Trauma — 7 Dias na Escuridão</h4>
+                        <p contenteditable="true" data-save="hist-desc-4">Trancado por colegas na sala do zelador da escola. A família, acreditando que ele estava em treinamento de sobrevivência, só o procurou após 7 dias. Foi encontrado profundamente debilitado e traumatizado. A claustrofobia nasceu neste momento.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date" contenteditable="true" data-save="hist-date-5">15 ANOS</div>
+                        <h4 contenteditable="true" data-save="hist-title-5">O Malandro Desperta</h4>
+                        <p contenteditable="true" data-save="hist-desc-5">Desenvolveu suas qualidades mais marcantes: a malandragem brasileira mesclada com a frieza russa, a resiliência inabalável e o pragmatismo letal que definiriam sua carreira militar.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date" contenteditable="true" data-save="hist-date-6">17 ANOS</div>
+                        <h4 contenteditable="true" data-save="hist-title-6">EsPCEx — Campinas</h4>
+                        <p contenteditable="true" data-save="hist-desc-6">Aprovado no concurso da Escola Preparatória de Cadetes do Exército. Completou o primeiro ano de formação, destacando-se em combate corpo a corpo e testes táticos.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date" contenteditable="true" data-save="hist-date-7">18-20 ANOS</div>
+                        <h4 contenteditable="true" data-save="hist-title-7">AMAN — Agulhas Negras</h4>
+                        <p contenteditable="true" data-save="hist-desc-7">Avançou para a Academia Militar das Agulhas Negras em Resende. Os instrutores admiravam sua capacidade, mas sabiam que não conseguiam controlar sua mente. Alex jogava pelas próprias regras.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-marker">
+                        <div class="marker-dot mystery-marker"></div>
+                    </div>
+                    <div class="timeline-content mystery-content">
+                        <div class="timeline-date" contenteditable="true" data-save="hist-date-8">21 ANOS — PRESENTE</div>
+                        <h4 contenteditable="true" data-save="hist-title-8">O Retorno Misterioso</h4>
+                        <p contenteditable="true" data-save="hist-desc-8">O Alto Escalão dos Generais aprovou antecipadamente todos os Cadetes do último ano como Aspirantes a Oficial e os mandou compulsoriamente de volta para suas cidades natais. Os motivos permanecem <span class="redacted">CONFIDENCIAIS</span>.</p>
+                        <div class="mystery-tag">
+                            <span class="blink">▸</span> O que o Exército está escondendo?
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p class="footer-text">SISTEMA TÁTICO ATUALIZADO • DADOS SALVOS LOCALMENTE</p>
+            <p class="footer-sub">Pressione em qualquer texto ou número para editar. As mudanças são salvas automaticamente.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
